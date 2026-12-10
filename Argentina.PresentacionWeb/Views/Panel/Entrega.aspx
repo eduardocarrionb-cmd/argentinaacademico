@@ -1,0 +1,6 @@
+<%@ Page Language="C#" Inherits="System.Web.Mvc.ViewPage<System.Data.DataRow>" %>
+<%@ Import Namespace="System.Web.Mvc.Html" %>
+<!doctype html><html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Entrega de carpeta · Tesorería</title><link rel="stylesheet" href="<%: Url.Content("~/estilos.css") %>"/></head>
+<body><main class="container"><section><img src="<%: Url.Content("~/escudo.png") %>" width="60" alt="IESTP Argentina"/><p>Tesorería · <%: Model["Concepto"] %></p><h1>Entrega de carpeta</h1><h2><%: Model["Nombre"] %></h2><p>Solicitud N.º <%: Model["Id"] %> · Pago verificado: S/ <%: Model["Monto"] %></p><p>Entrega la carpeta sellada al estudiante y registra el recojo.</p>
+<form action="<%: Url.RouteUrl("Entregar",new { id=Model["Id"] }) %>" method="post"><%: Html.AntiForgeryToken() %><button type="submit">Confirmar entrega física</button></form>
+<p><a href="<%: Url.Content("~/Tramites.aspx") %>">Volver a trámites</a></p></section></main></body></html>
