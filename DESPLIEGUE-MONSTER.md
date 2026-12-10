@@ -38,11 +38,17 @@ desde el panel: ese script hace `USE master` y crea una base nueva.
 
 Usa **`BaseDeDatos/Instalar_Monster.sql`**:
 
-1. En el panel abre **Bases de datos → db86749**.
-2. Pulsa **Open WebMSSQL** (o **Ejecutar T-SQL** / **Importar SQL**).
-3. Selecciona la base `db86749` y ejecuta todo el contenido de
-   `BaseDeDatos/Instalar_Monster.sql`.
-4. Al final debe aparecer `Instalación completada: db86749`.
+1. Descarga el archivo desde GitHub:
+   <https://raw.githubusercontent.com/eduardocarrionb-cmd/argentinaacademico/main/BaseDeDatos/Instalar_Monster.sql>
+2. En el panel abre **Bases de datos → db86749**.
+3. Entra a **Importar SQL** (recomendado para scripts largos; el editor
+   *Run T-SQL* tiene un límite de 30 segundos).
+4. Sube `Instalar_Monster.sql`, pulsa **Import SQL file** y confirma.
+5. Al final debe aparecer `Instalación completada: db86749`.
+
+> El script de Monster no usa `master` ni crea la base: Monster rechaza los
+> scripts que referencian bases del sistema. Por eso no debes usar
+> `BaseDeDatos/Instalar.sql` en el panel; usa `Instalar_Monster.sql`.
 
 También puedes ejecutarlo desde SSMS si habilitas el acceso remoto:
 
