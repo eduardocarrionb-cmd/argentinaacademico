@@ -1,0 +1,60 @@
+name: Publicar rama deploy para MonsterASP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Configurar NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restaurar paquetes NuGet
+        run: nuget restore Argentina.WebForms.sln
+
+      - name: Compilar y empaquetar (Release)
+        run: >
+          msbuild Argentina.PresentacionWeb\Argentina.PresentacionWeb.csproj
+          /t:Package
+          /p:Configuration=Release
+          /p:AutoParameterizationWebConfigConnectionStrings=False
+          /v:minimal
+          /nologo
+
+      - name: Preparar contenido de la rama deploy
+        shell: pwsh
+        run: |
+          $src = "Argentina.PresentacionWeb\obj\Release\Package\PackageTmp"
+          if (-not (Test-Path "$src\Web.config")) {
+            throw "No se generó la publicación en $src"
+          }
+          if (Test-Path "deploy") { Remove-Item "deploy" -Recurse -Force }
+          New-Item -ItemType Directory "deploy" | Out-Null
+          Copy-Item "$src\*" "deploy\" -Recurse -Force
+          Write-Host "Archivos publicados:"
+          Get-ChildItem "deploy" -Recurse -File | Measure-Object | ForEach-Object { Write-Host $_.Count }
+
+      - name: Publicar rama deploy
+        shell: pwsh
+        run: |
+          cd deploy
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b deploy
+          git add -A
+          git commit -q -m "Deploy $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push --force origin deploy

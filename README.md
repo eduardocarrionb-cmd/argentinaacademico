@@ -38,6 +38,21 @@ Falta validar la ejecución completa en Windows con SQL Server e IIS Express. No
 Leer `../Documentacion/Guia_Entrega.pdf` para instalación, arquitectura, roles, límites y pruebas de aceptación.
 Los planes de estudio y vacantes incluidos son ilustrativos. Confirmarlos antes de un uso real.
 
+## Despliegue en MonsterASP.NET
+
+Repositorio público: <https://github.com/eduardocarrionb-cmd/argentinaacademico>
+Sitio: <http://argentinacademica.runasp.net>
+
+El workflow `.github/workflows/deploy-monster.yml` compila en Release y publica
+solo el sitio compilado en la rama `deploy`. En MonsterASP se conecta esa rama
+con el tipo **Estático** y se selecciona **ASP.NET 4.8** como runtime.
+
+Para la base `db86749` usa `BaseDeDatos/Instalar_Monster.sql` (no usa `master`
+ni crea otra base). La contraseña real se coloca una sola vez en
+`/wwwroot/Web.config` y se marca ese archivo como **Protected file**.
+
+Guía completa paso a paso: [`DESPLIEGUE-MONSTER.md`](DESPLIEGUE-MONSTER.md).
+
 ## Repositorio
 
 Crear el repositorio desde Git > Crear repositorio de Git en Visual Studio y revisar los archivos antes de Push.
