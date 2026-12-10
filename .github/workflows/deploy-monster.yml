@@ -49,12 +49,32 @@ jobs:
       - name: Publicar rama deploy
         shell: pwsh
         run: |
-          cd deploy
-          git init -q
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -q -b deploy
+          $remote = "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Se parte de la rama deploy existente para que cada publicación sea un
+          # commit normal (fast-forward). Asi Monster no detecta push forzado.
+          if (Test-Path "deploy-repo") { Remove-Item "deploy-repo" -Recurse -Force }
+          git clone -q --depth 1 --branch deploy $remote deploy-repo 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            New-Item -ItemType Directory "deploy-repo" | Out-Null
+            Push-Location "deploy-repo"
+            git init -q
+            git checkout -q -b deploy
+            Pop-Location
+          }
+
+          Push-Location "deploy-repo"
+          Get-ChildItem -Force | Where-Object { $_.Name -ne ".git" } | Remove-Item -Recurse -Force
+          Copy-Item "..\deploy\*" "." -Recurse -Force
           git add -A
-          git commit -q -m "Deploy $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
-          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          git push --force origin deploy
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -q -m "Deploy $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+            git push origin deploy
+            if ($LASTEXITCODE -ne 0) { throw "No se pudo publicar la rama deploy" }
+          } else {
+            Write-Host "Sin cambios respecto a la rama deploy."
+          }
+          Pop-Location
