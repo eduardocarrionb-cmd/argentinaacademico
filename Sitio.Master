@@ -1,0 +1,39 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Sitio.Master.cs" Inherits="Argentina.PresentacionWeb.Sitio" %>
+<!doctype html>
+<html lang="es">
+<head runat="server">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Portal académico · IESTP Argentina</title>
+<link href="estilos.css" rel="stylesheet"/>
+</head>
+<body>
+<form runat="server" enctype="multipart/form-data">
+<a class="skip" href="#contenido">Ir al contenido</a><header class="site-header">
+  <div class="brand">
+    <img src="escudo.png" alt="IESTP Argentina" class="logo"/>
+    <div class="brand-text">
+      <strong>IESTP Argentina</strong>
+      <small>Portal académico</small>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Menú principal"><a href="Panel">Mi panel</a>
+    <asp:Repeater ID="Enlaces" runat="server"><ItemTemplate>
+      <a href='<%#: Eval("Pagina") %>' aria-current='<%# Activa(Eval("Pagina")) %>'><%#: Eval("Nombre") %></a>
+    </ItemTemplate></asp:Repeater>
+  </nav>
+  <div class="user-box">
+    <span class="user-name"><asp:Literal ID="Identidad" runat="server"/></span>
+    <asp:LoginStatus ID="EstadoSesion" runat="server" LogoutText="Salir" LogoutAction="Redirect" LogoutPageUrl="~/Login.aspx" OnLoggingOut="CerrarSesion" CssClass="btn-salir" />
+  </div>
+</header>
+<main class="site-main" id="contenido">
+  <asp:ContentPlaceHolder ID="Contenido" runat="server"/>
+</main>
+<footer class="site-footer">
+  <span>IESTP Público «Argentina» · Secretaría Académica y Tesorería</span>
+  <span class="muted">Módulos de Matrícula y Trámites · TUPA 2026</span>
+</footer>
+</form>
+</body>
+</html>
