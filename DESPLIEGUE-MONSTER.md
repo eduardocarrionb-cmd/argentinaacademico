@@ -59,28 +59,20 @@ También puedes ejecutarlo desde SSMS si habilitas el acceso remoto:
 
 ## 3. Configurar la cadena de conexión en el sitio publicado
 
-La rama `deploy` publica `Web.config` con esta cadena, **sin la contraseña real**:
-
-```xml
-<add name="Academico"
-     connectionString="Server=db86749.databaseasp.net;Database=db86749;User Id=db86749;Password=CAMBIAR_ESTA_CLAVE;Encrypt=False;MultipleActiveResultSets=True;"
-     providerName="System.Data.SqlClient" />
-```
+La rama `deploy` publica `Web.config` con la cadena de conexión ya configurada
+para `db86749` (servidor, base, usuario y contraseña).
 
 Después del primer **Publish**:
 
 1. Abre **WebFTP** (`https://webftp.monsterasp.net`) o el administrador de
-   archivos del sitio.
-2. Edita `/wwwroot/Web.config`.
-3. Reemplaza `CAMBIAR_ESTA_CLAVE` por la contraseña real de la base
-   (panel → Bases de datos → db86749 → **Mostrar**).
-4. En **Despliegue de Git**, agrega `Web.config` a **Protected files**
+   archivos del sitio y verifica que `/wwwroot/Web.config` tenga la cadena.
+2. En **Despliegue de Git**, agrega `Web.config` a **Protected files**
    (un archivo por línea, ruta relativa a `/wwwroot`). Así los próximos
-   despliegues no sobrescriben la contraseña.
+   despliegues no sobrescriben la configuración.
+3. Si cambias la contraseña de la base, actualiza `Web.Release.config` en el
+   repositorio y vuelve a publicar, o edita `/wwwroot/Web.config` a mano.
 
-No subas la contraseña real al repositorio público: el repositorio y la rama
-`deploy` son públicos. La base de Monster solo es accesible desde la red interna
-del hosting, pero es mejor mantener la clave fuera de GitHub.
+La base de Monster solo es accesible desde la red interna del hosting.
 
 ## 4. Probar
 
